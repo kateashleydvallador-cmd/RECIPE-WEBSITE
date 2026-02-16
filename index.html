@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haus Of Arseni</title>
+    <style>
+
+        :root {
+            --pink: #F5D1D3;      
+            --off-white: #F0EEE9;  
+            --white: #FFFFFF;
+            --text-dark: #4A4A4A;
+            --text-light: #8E8E8E;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--off-white);
+            color: var(--text-dark);
+            margin: 0;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* NAVIGATION BAR */
+        header {
+            background-color: var(--white);
+            padding: 1.2rem 0;
+            border-bottom: 2px solid var(--pink);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav { display: flex; justify-content: center; gap: 40px; }
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            transition: 0.3s;
+        }
+        nav a:hover { color: var(--pink); }
+
+        /* HERO SECTION */
+        .hero {
+            background-color: var(--pink);
+            padding: 100px 20px;
+            text-align: center;
+        }
+        .hero h1 { font-size: 3rem; font-weight: 300; margin: 0; letter-spacing: -1px; }
+        .hero p { font-style: italic; font-size: 1.1rem; opacity: 0.8; }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        /* CATEGORY DIVIDERS */
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin: 80px 0 40px 0;
+        }
+        .category-header h2 {
+            margin: 0;
+            font-size: 1.6rem;
+            color: var(--text-dark);
+            white-space: nowrap;
+            padding-right: 25px;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        .line {
+            height: 1px;
+            background-color: var(--pink);
+            width: 100%;
+        }
+
+        /* RECIPE GRID */
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .recipe-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s ease;
+        }
+        .recipe-card:hover { transform: translateY(-8px); }
+
+        .recipe-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .recipe-detail { padding: 30px; flex-grow: 1; }
+        .recipe-detail h3 { margin-top: 0; font-size: 1.4rem; color: #333; }
+        
+        h4 { 
+            font-size: 0.8rem; 
+            margin: 25px 0 10px 0; 
+            color: #d1a1a4; /* A slightly darker pink for readability */
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            border-bottom: 1px solid var(--off-white);
+            padding-bottom: 5px;
+        }
+
+        ul, ol { 
+            padding-left: 20px; 
+            font-size: 0.9rem; 
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        /* ABOUT & CONTACT SECTIONS */
+        .content-block {
+            background: var(--white);
+            padding: 80px 40px;
+            border-radius: 15px;
+            margin-top: 100px;
+            text-align: center;
+        }
+
+        .content-block p { max-width: 650px; margin: 20px auto; color: var(--text-light); }
+
+        form { max-width: 500px; margin: 40px auto 0 auto; display: flex; flex-direction: column; }
+        form input, form textarea {
+            padding: 15px; margin-bottom: 15px; border: 1px solid #eee; border-radius: 8px; font-family: inherit;
+            background-color: var(--off-white);
+        }
+
+        .btn {
+            background: var(--pink);
+            border: none; padding: 18px; border-radius: 8px;
+            cursor: pointer; font-weight: bold; text-transform: uppercase;
+            letter-spacing: 1px; transition: background 0.3s;
+        }
+        .btn:hover { background-color: #f2c2c5; }
+
+        footer { text-align: center; padding: 80px; opacity: 0.5; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#recipes">Recipes</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact Us</a>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>HAUS OF ARSENI</h1>
+        <p>A cutesy, slightly more " Get A Grip " Recipe Collection.</p>
+    </section>
+
+    <div class="container">
+        
+        <section id="recipes">
+            <h1 style="text-align: center; letter-spacing: 10px; margin-bottom: 20px; font-weight: 300;">THE MENU</h1>
+
+            <div class="category-header">
+                <h2>Appetizers</h2>
+                <div class="line"></div>
+            </div>
+            <div class="recipe-grid">
+                <div class="recipe-card">
+                    <img src="Pic01.jpg" alt="Golden Bag">
+                    <div class="recipe-detail">
+                        <h3>Crispy Chicken & Cheese Golden Bags</h3>
+                        <h4>Ingredients</h4>
+                        <ul>
+                            <li>300g boneless, skinless chicken thigh, cut into small pieces (keep all the fat!), or sub ground pork</li>
+                            <li>4 cloves garlic</li>
+                            <li>1/4 tsp white peppercorns</li>
+                            <li>1/4 tsp black peppercorns</li>
+                            <li>1 1/2 tsp coriander seeds</li>
+                            <li>2 tsp fish sauce</li>
+                            <li>1 Tbsp soy sauce</li>
+                            <li>1 tsp sugar</li>
+                            <li>1 egg</li>
+                            <li>2 tsp cornstarch or tapioca starch</li>
+                            <li>About 40 pieces of goat cheese, 1/4 inch cubes</li>
+                            <li>10 sheets 8 inch spring roll wrappers</li>
+                            <li>Oil</li>
+                            <li>Sriracha or sweet chili dipping sauce</li>
+                        </ul>
+                        <h4>Procedure</h4>
+                        <ol>
+                            <li>Pound garlic, white peppercorns, and cilantro roots into a paste for the base flavor.</li>
+                            <li>Place 1 tsp of filling in the center of a wrapper, bring the corners up to form a pouch, and squeeze the neck tightly.</li>
+                            <li>Secure the bag with a blanched green onion or chive string.</li>
+                            <li>Deep-fry at 175c-180c (350F-375F) for 1 to 2 minutes until golden brown.</li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="recipe-card">
+                    <img src="Pic02.webp" alt="Fresh Rolls">
+                    <div class="recipe-detail">
+                        <h3>Fresh Spring Rolls with Peanut Sauce</h3>
+                        <h4>Ingredients</h4>
+                        <ul>
+                            <li>2 ounces Thin Rice Noodles</li>
+                            <li>8 sheets of Rice Paper</li>
+                            <li>1 cup of torn Butter Lettuce</li>
+                            <li>1 cup of very thinly sliced Red Cabbage or Green Cabbage</li>
+                            <li>2 medium Carrot peeled and cut into matchsticks</li>
+                            <li>2 Persian Cucumber, thinly sliced</li>
+                            <li>2 medium Jalapenos, ribs and seed removed, thinly sliced</li>
+                            <li>1/4 cup thinly sliced Green Onions</li>
+                            <li>1/4 cup rougly chopped fresh Cilantro</li>
+                            <li>1/4 cup rougly chopped fresh Mint</li>
+                            <li>1 tsp toasted Sesame Oil</li>
+                            <li>1/4 tsp fine Sea Salt</li>
+                            <li>1/3 cup creamy peanut butter, 2 tbsp of Rice Vinegar</li>
+                            <li>2 tbsp of reduced-sodium Tamari or Soy Sauce, 2 tbsp Honey or Maple Syrup</li>
+                            <li>2 cloves of Garlic, pressed or minced, 2 to 3 tbsp of water, as needed.</li>
+                        </ul>
+                        <h4>Procedure</h4>
+                        <ol>
+                            <li>To make the spring rolls: Bring a pot of water to boil and cook the noodles just until al dente, according to package directions. Drain, rinse them under cool water, and return them to the pot. Off the heat, toss the noodles with the sesame oil and salt, and set aside.</li>
+                            <li>Fill a shallow pan (a pie pan or 9" round cake pan works great) with an inch of water. Fold a lint-free tea towel in half and place it next to the dish. Make sure your prepared fillings are within reach. Combine the green onion, cilantro and mint in a small bowl, and stir.</li>
+                            <li>Place one rice paper in the water and let it rest for about 20 seconds, give or take. You'll learn to go by feel here - wait until the sheet is pliable but not super floppy. Carefully lay it flat on the towel.</li>
+                            <li>Leaving about 1 inch of open rice paper around the edges, cover the lower third of the paper with a few pieces of butter lettuce, followed by a small handful of rice noodles, some cabbage, and a few strips of carrot, cucumber and jalapeno. Sprinkle generously with the herb mix.</li>
+                            <li>Fold the lower edge up over the fillings, rolling upward just until the filling is compactly enclosed. Fold over the short sides like you would to make a burrito. Lastly, roll it up. Repeat with the remaining ingredients.</li>
+                            <li>To make the peanut sauce: In a small bowl, whisk together the peanut butter, rice vinegar, tamari, honey, sesame oil, and garlic. Whisk in 2 to 3 tablespoons water, as needed to make a super creamy but dip-able sauce.</li>
+                            <li>Serve the spring rolls with peanut sauce on the side. You can serve them whole, or sliced in half on the diagonal with a sharp chef's knife.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-header">
+                <h2>Main Dishes</h2>
+                <div class="line"></div>
+            </div>
+            <div class="recipe-grid">
+                <div class="recipe-card">
+                    <img src="Pic1.jpg" alt="Curry">
+                    <div class="recipe-detail">
+                        <h3>Kaeng Paed | Spicy Curry</h3>
+                        <h4>Ingredients</h4>
+                        <ul>
+                            <li>Red Curry Paste</li>
+                            <li>Coconut Milk</li>
+                            <li>Palm Sugar</li>
+                            <li>Fish Sauce</li>
+                            <li>Eggplant</li>
+                            <li>Bamboo Shoots</li>
+                            <li>Kaffir Lime Leaves</li>
+                            <li>Thai Basil</li>
+                            <li>Chicken</li>
+                        </ul>
+                        <h4>Procedure</h4>
+                        <ol>
+                            <li>In a wok or pot, heat the thick coconut cream over medium heat until it reduces, thickens, and "cracks" (separated oil appears).</li>
+                            <li>Add the red curry paste to the oil/cream mixture. Stir fry for 2 to 3 minutes until the paste becomes very fragrant and turns a deep red color.</li>
+                            <li>Add the chicken to the paste, stirring to coat thoroughly and seal the flavor.</li>
+                            <li>Pour in the remaining thin coconut milk and water/chicken stock. Bring to a gentle boil.</li>
+                            <li>Add sliced eggplant, bamboo shoots, and kaffir lime leaves. <br>
+                                Season with fish sauce and palm sugar to achieve a balance of salty and sweet. Simmer for 5 to 10 minutes until the vegetables cooked.</li>
+                            <li>Stir in fresh Thai basil leaves and remove from heat immediately to prevent the basil from losing its aroma.</li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="recipe-card">
+                    <img src="Pic3.webp" alt="Drunken Noodles">
+                    <div class="recipe-detail">
+                        <h3>Pad Kee Mao | Drunken Noodles</h3>
+                        <h4>Ingredients</h4>
+                        <ul>
+                           <li>Dried Rice Noodles</li>
+                            <li>Oil</li>
+                            <li>Birds Eye Chili or Thai Chilies</li>
+                            <li>Onion</li>
+                            <li>Garlic</li>
+                            <li>Chicken Thighs</li>
+                            <li>Fish Sauce</li>
+                            <li>Green Onions</li>
+                            <li>Thai Holy Basil Leaves</li>
+                            <li>Oyster Sauce</li>
+                            <li>Light Soy Sauce</li>
+                            <li>Dark Soy Sauce</li>
+                            <li>Sugar</li>
+                            <li>Water or Chicken Stock</li>
+                         </ul>
+                        <h4>Procedure</h4>
+                        <ol>
+                            <li>Prepare noodles per packet directions.</li>
+                            <li>Mix sauce in a bowl.</li>
+                            <li>Heat oil in wok or large heavy based skillet over high heat</li>
+                            <li>Add garlic and chili and cook for 1o seconds. Don't inhale - the chili will make you cough!</li>
+                            <li>Add onion, cook for 1 minute.</li>
+                            <li>Add chicken and fish sauce, and fry until cooked, around 2 minutes.</li>
+                            <li>Add green onion, noodles and sauce and cook for 1 minute until the sauce reduces and coats the noodles</li>
+                            <li>Remove from heat and immediately add basil, toss until just wilted, then serve immediately.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-header">
+                <h2>Desserts</h2>
+                <div class="line"></div>
+            </div>
+            <div class="recipe-grid">
+                <div class="recipe-card">
+                    <img src="Pic4.jpg" alt="Parfait">
+                    <div class="recipe-detail">
+                        <h3>Medovik | Honey Cake</h3>
+                        <h4>Ingredients</h4>
+                        <ul>
+                            <li>5 tbsp Unsalted Butter</li>
+                            <li>1 to 2 cup of Granulated Sugar</li>
+                            <li>4 tbsp of Honey</li>
+                            <li>3 Eggs, large</li>
+                            <li>1 tsp of Vanilla</li>
+                            <li>1 tsp of Baking Soda</li>
+                            <li>1/2 tsp of Salt</li>
+                            <li>3 cups of All Purpose Flour</li>
+                            <li>2 cups of Creme Fraiche or Sour Cream</li>
+                            <li>2 cups of Double Cream or Whipping Cream</li>
+                            <li>1 to 2 cup of Icing Sugar or Powdered Sugar</li>
+                            <li>1 Vanilla Bean</li>
+                            <li>1 cup of Mascarpone, chilled</li>
+                        </ul>
+                        <h4>Procedure</h4>
+                        <ol>
+                            <li>Preheat your oven to 400F/200C and line two baking trays with parchment paper. Set a double boiler or a large pot filled 2/3 with water and a glass or metal bowl over it on the medium heat. Melt butter, sugar and honey in the bowl. In a separate bowl beat eggs and vanilla and pour the mixture in the double boiler while mixing the whole time to avoid ending up with scrambled egg.</li>
+                            <li>Then add baking soda, salt and 2 cups of flour, continue mixing for a few minutes until the dough starts to thicken and come away from the edges of the bowl. Take it off the heat and add the last cup of flour, mix well. Be careful as the dough will be hot.</li>
+                            <li>Allow it to cool for a couple of minutes and then knead it with your hands until your get smooth, pasta like dough. What you are looking for is a cookie dough rather than a cake batter. Divide into 8 equal parts and cover with a kitchen towel to avoid drying out. The cake layers will be baked separately on baking trays and then cut into neat circles using a 7" cake pan, tart pan or, in my case, a pan lid as a template.</li>
+                            <li>Dust your work surface with flour and roll out a thin circle slightly larger than 7", transfer on a parchment lined baking tray and bake for 4-5 min. Watch closely as the cake layers burn quickly. Roll out the next layer while the previous one is baking. That is why you need to have 2 baking trays on the go. Remove from the over when golden brown and cut out a circle while still hot as the layers will turn into crisp biscuits in a couple of minutes.</li>
+                            <li>Beat creme fraiche or sour cream with whipping cream, sugar and vanilla until sugar is dissolved and it's doubled in volume. Fill all 8 cake layers except for the top and the sides.</li>
+                            <li>Beat cold mascarpone with icing sugar, vanilla and whip cream until stiff. For the US users whip the whipping cream first with icing sugar then fold into slightly whipping mascarpone. Cover the sides and the top of the cake with mascarpone frosting.</li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="recipe-card">
+                    <img src="Pic5.jpg" alt="Donuts">
+                    <div class="recipe-detail">
+                        <h3>Pink Glazed Donuts</h3>
+                        <h4>Ingredients</h4>
+                        <ul>
+                            <li>1 cup of Powdered Sugar</li>
+                            <li>2 tablespoon of Milk</li>
+                            <li>1/2 teaspoon vanilla extract</li>
+                            <li>Red food coloring ( 1 to 3 drops )</li>
+                            <li>Plain Donuts</li>
+                        </ul>
+                        <h4>Procedure</h4>
+                        <ol>
+                            <li>In a medium mixing bowl, sift 2 cups of powdered sugar to remove any lumps.</li>
+                            <li>Gradually add 2 tablespoons of milk, whisking until smooth.</li>
+                            <li>Stir in 1 teaspoon of vanilla extract and 1/2 teaspoon of almond extract, if using.</li>
+                            <li>Add a few drops of red food coloring, mixing until we achieve our desired shade of pink. For a thinner glaze, add more milk, one tablespoon at a time, until the desired consistency is reached.</li>
+                            <li>Once our glaze is ready, take a donut and dip the top half into the glaze, allowing it to coat evenly.</li>
+                            <li>Lift the donut and let any excess glaze drip off back into the bowl.</li>
+                            <li>Place the glazed donut on the prepared parchment paper or cooling rack.</li>
+                            <li>Immediately sprinkle our choice of toppings over the glazed surface while the glaze is still wet.</li>
+                            <li>Repeat the process for all our donuts until they are beautifully glazed and adorned.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-header">
+                <h2>Refreshments</h2>
+                <div class="line"></div>
+            </div>
+            <div class="recipe-grid">
+                <div class="recipe-card">
+                    <img src="Lemonade.jpg" alt="Lemonade">
+                    <div class="recipe-detail">
+                        <h3>Lemonade</h3>
+                        <h4>Ingredients</h4>
+                        <ul>
+                            <li>4 to 6 Lemons</li>
+                            <li>4 cups of Cold Water</li>
+                            <li>1 cup of Sugar</li>
+                            <li>Ice</li>
+                            <li>Fresh Mint</li>
+                        </ul>
+                        <h4>Procedure</h4>
+                        <ol>
+                            <li>Squeeze lemons into a pitcher of water.</li>
+                            <li>Add the cold water.</li>
+                            <li>Then add sugar as desired and serve over ice with fresh mint.</li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="recipe-card">
+                    <img src="Strawberry.jpg" alt="Strawberry Water">
+                    <div class="recipe-card">
+                        <h3>Strawberry Water</h3>
+                        <h4>Ingredients</h4>
+                        <ul>
+                            <li>Fresh ripe strawberries</li>
+                            <li>Water</li>
+                            <li>Sugar</li>
+                            <li>Fresh Mint</li>
+                            <li>Ice</li>
+                        </ul>
+                        <h4>Procedure</h4>
+                        <ol>
+                            <li>Clean and hull the berries, then blend them with 1 cup of the water, lime juice, and sweetener until smooth. Combine this mixture with the remaining water in a large pitcher.</li>
+                            <li>Serve well-chilled or over plenty of ice, often garnished with fresh mint sprigs and sliced strawberries.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="content-block">
+            <h2>HAUS OF ARSENI ABOUT</h2>
+            <p>Welcome to Haus of Arseni. Theerakit Kian Lee Arseni and Peachayarat Jane-kit Arseni believe that a kitchen should be a place of peace. This collection of recipes is inspired by <strong>All Season's One World </strong> where it'a mix of stubborn, die or fall and the feeling warmth of heaven. Lookpeach and Lookplub focus on simple steps and neat presentation so you can enjoy the process as much as the meal. Budget shouldn't be worried since khun Thee and khun Rome is the one who's buying the ingredients and Mok is the one who makes sure the kitchen doesn't burn down while you are cooking.</p>
+        </section>
+
+        <section id="contact" class="content-block">
+            <h2>GET A GRIP OR SHOULD I SAY GET IN TOUCH</h2>
+            <p>Have a recipe suggestion or just want to say hello? We'd love to hear from you.</p>
+            <form>
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email Address" required>
+                <textarea rows="5" placeholder="Your Message..." required></textarea>
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Haus of Arseni. </p><p>&copy; Kate Ashley D. Vallador | 11-CCS </p> <br> <i>Get. A. Grip.</i></p>
+    </footer>
+
+</body>
+</html>
